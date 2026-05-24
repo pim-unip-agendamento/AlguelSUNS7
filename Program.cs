@@ -1,7 +1,6 @@
-﻿using System.Runtime.Intrinsics.Arm;
-using AluguelQuadrasSUN7;
+﻿using AluguelQuadrasSUN7;
 
- class Program
+  class Program
 {
     static void Main(string[] args)
     {

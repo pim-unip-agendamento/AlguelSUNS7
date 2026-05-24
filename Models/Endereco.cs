@@ -14,7 +14,7 @@ public class Endereco
     {
 
 
-        private string pathFileEnderecos = "enderecos.txt";
+         string pathFileEnderecos = "enderecos.txt";
 
             try
             {
@@ -25,15 +25,15 @@ public class Endereco
                     return;
                 }
 
-                string[] linhasQuadras = File.ReadAllLines(arquivoQuadras);
-    bool quadraExiste = false;
+                string[] linhasQuadras = File.ReadAllLines("quadras.txt");
+                bool quadraExiste = false;
 
                 foreach (string linhaQuadra in linhasQuadras)
                 {
                     if (string.IsNullOrWhiteSpace(linhaQuadra)) continue;
                     
                     string[] dadosQuadra = linhaQuadra.Split(';');
-int idQuadraDoArquivo = int.Parse(dadosQuadra[0]);
+                int idQuadraDoArquivo = int.Parse(dadosQuadra[0]);
 
                     if (idQuadraDoArquivo == this.QuadraId)
                     {
@@ -60,7 +60,7 @@ else
 }
 
 
-string dadosEndereco = $"{Id};{QuadraId};{Rua};{Numero};{Bairro};{Cidade};{DateTime.Now}{Environment.NewLine}";
+    string dadosEndereco = $"{Id};{QuadraId};{Rua};{Numero};{Bairro};{Cidade};{DateTime.Now}{Environment.NewLine}";
 
 File.AppendAllText(pathFileEnderecos, dadosEndereco);
 
@@ -126,4 +126,4 @@ Console.WriteLine($"\nEndereço cadastrado com sucesso para a Quadra ID {QuadraI
     }
 }
     }
-}
+
